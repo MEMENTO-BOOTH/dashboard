@@ -15,7 +15,7 @@ export const PHYSICAL_ALERT_TYPES = new Set([
 
 export type BorneIssue =
   | { kind: "alerte"; alerte_id: string; type: string }
-  | { kind: "papier"; sheets: number };
+  | { kind: "papier"; sheets: number; max: number };
 
 export type InterventionCandidate = {
   borne_id: string;

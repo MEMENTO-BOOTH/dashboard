@@ -1,6 +1,7 @@
 import "server-only";
 import { notFound } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { feuillesMaxOf } from "./lib/paper";
 import {
   type Alerte,
   type BorneDetail,
@@ -8,7 +9,6 @@ import {
   borneEnvironnementSchema,
 } from "./schemas";
 
-const FEUILLES_MAX = 400;
 const ACTIVE_STATUTS = ["ouverte", "assignee"] as const;
 
 export async function getBornesWithLatestState(): Promise<BorneTableRow[]> {
@@ -20,7 +20,9 @@ export async function getBornesWithLatestState(): Promise<BorneTableRow[]> {
       .from("bornes")
       .select("id, code, nom_lieu, logo_url, statut, partenaire_id")
       .order("nom_lieu"),
-    supabase.from("heartbeats").select("borne_id, timestamp, feuilles_restantes"),
+    supabase
+      .from("heartbeats")
+      .select("borne_id, timestamp, feuilles_restantes, capacite_imprimante"),
     supabase
       .from("alertes")
       .select("id, borne_id, type, message, gravite, statut, timestamp")
@@ -66,7 +68,7 @@ export async function getBornesWithLatestState(): Promise<BorneTableRow[]> {
       lastActivityAt: hb?.timestamp ?? null,
       caToday: caByBorne.get(b.id) ?? 0,
       feuillesRestantes: hb?.feuilles_restantes ?? null,
-      feuillesMax: FEUILLES_MAX,
+      feuillesMax: feuillesMaxOf(hb?.capacite_imprimante),
     };
   });
 }
@@ -164,7 +166,7 @@ export async function getBorneById(id: string): Promise<BorneTableRow> {
       .single(),
     supabase
       .from("heartbeats")
-      .select("borne_id, timestamp, feuilles_restantes")
+      .select("borne_id, timestamp, feuilles_restantes, capacite_imprimante")
       .eq("borne_id", id)
       .maybeSingle(),
     supabase
@@ -198,6 +200,6 @@ export async function getBorneById(id: string): Promise<BorneTableRow> {
     lastActivityAt: hbRes.data?.timestamp ?? null,
     caToday: ca,
     feuillesRestantes: hbRes.data?.feuilles_restantes ?? null,
-    feuillesMax: FEUILLES_MAX,
+    feuillesMax: feuillesMaxOf(hbRes.data?.capacite_imprimante),
   };
 }

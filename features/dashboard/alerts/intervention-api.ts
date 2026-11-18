@@ -1,4 +1,5 @@
 import "server-only";
+import { feuillesMaxOf } from "@/features/bornes";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Assignee, BorneSummary, InterventionCandidate } from "./intervention-types";
 import { PHYSICAL_ALERT_TYPES } from "./intervention-types";
@@ -38,7 +39,7 @@ export async function getInterventionCandidates(): Promise<InterventionCandidate
       .eq("gravite", "critique"),
     supabase
       .from("heartbeats")
-      .select("borne_id, feuilles_restantes, timestamp")
+      .select("borne_id, feuilles_restantes, capacite_imprimante, timestamp")
       .not("feuilles_restantes", "is", null)
       .order("timestamp", { ascending: false }),
   ]);
@@ -66,17 +67,20 @@ export async function getInterventionCandidates(): Promise<InterventionCandidate
   }
 
   // Dernier heartbeat par borne (ordered desc → first wins)
-  const latestByBorne = new Map<string, number>();
+  const latestByBorne = new Map<string, { sheets: number; max: number }>();
   for (const h of heartbeatsRes.data ?? []) {
     if (latestByBorne.has(h.borne_id)) continue;
     if (h.feuilles_restantes === null) continue;
-    latestByBorne.set(h.borne_id, h.feuilles_restantes);
+    latestByBorne.set(h.borne_id, {
+      sheets: h.feuilles_restantes,
+      max: feuillesMaxOf(h.capacite_imprimante),
+    });
   }
-  for (const [borneId, sheets] of latestByBorne) {
+  for (const [borneId, { sheets, max }] of latestByBorne) {
     if (bornesBlocked.has(borneId)) continue;
     if (sheets > PAPER_MAX_SHEETS) continue;
     const c = byBorne.get(borneId);
-    if (c) c.issues.push({ kind: "papier", sheets });
+    if (c) c.issues.push({ kind: "papier", sheets, max });
   }
 
   return [...byBorne.values()]
@@ -107,7 +111,7 @@ export async function getAssignees(): Promise<Assignee[]> {
       .select("id, slug")
       .in("id", roleIds);
     // biome-ignore lint/suspicious/noExplicitAny: cast tant que types.ts n'inclut pas roles
-    for (const r of ((roles ?? []) as any[])) slugById.set(r.id, r.slug);
+    for (const r of (roles ?? []) as any[]) slugById.set(r.id, r.slug);
   }
 
   return rows.map((u) => ({

@@ -1,4 +1,5 @@
 import "server-only";
+import { feuillesMaxOf } from "@/features/bornes";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Bug, PaperBorne } from "../data";
 import { formatBugTime } from "../lib/format";
@@ -47,7 +48,7 @@ export async function getBugsAndPaperBornes(): Promise<Result> {
         .eq("gravite", "critique"),
       supabase
         .from("heartbeats")
-        .select("borne_id, feuilles_restantes")
+        .select("borne_id, feuilles_restantes, capacite_imprimante")
         .not("feuilles_restantes", "is", null)
         .lte("feuilles_restantes", PAPER_MAX_SHEETS)
         .order("feuilles_restantes", { ascending: true })
@@ -90,7 +91,13 @@ export async function getBugsAndPaperBornes(): Promise<Result> {
     if (!borne || h.feuilles_restantes === null) return [];
     if (bornesBlocked.has(borne.id)) return [];
     return [
-      { id: borne.id, name: borne.nom_lieu, avatar: borne.logo_url, sheets: h.feuilles_restantes },
+      {
+        id: borne.id,
+        name: borne.nom_lieu,
+        avatar: borne.logo_url,
+        sheets: h.feuilles_restantes,
+        max: feuillesMaxOf(h.capacite_imprimante),
+      },
     ];
   });
 

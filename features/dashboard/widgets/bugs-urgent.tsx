@@ -16,7 +16,7 @@ import {
   CreateInterventionDialog,
   type InterventionCandidate,
 } from "../alerts";
-import { type Bug, type PaperBorne, TOTAL_SHEETS } from "../data";
+import type { Bug, PaperBorne } from "../data";
 
 const PREVIEW_LIMIT = 3;
 
@@ -64,7 +64,7 @@ function BugRow({ bug }: { bug: Bug }) {
 }
 
 function PaperRow({ borne }: { borne: PaperBorne }) {
-  const percent = (borne.sheets / TOTAL_SHEETS) * 100;
+  const percent = (borne.sheets / borne.max) * 100;
   // ≤ 10 % → critique (rouge, icône "fin_papier") · sinon warning (orange, icône "papier_bas")
   const type = percent <= 10 ? "fin_papier" : "papier_bas";
 
@@ -75,7 +75,7 @@ function PaperRow({ borne }: { borne: PaperBorne }) {
         <CriticalProgress
           title={borne.name}
           value={percent}
-          label={`${borne.sheets} / ${TOTAL_SHEETS}`}
+          label={`${borne.sheets} / ${borne.max}`}
           emoji={paperEmoji(borne.sheets)}
         />
       </div>
@@ -151,9 +151,7 @@ export function BugsUrgent({
               onClick={() => setPaperOpen(true)}
             />
           ) : null}
-          {canCreateIntervention ? (
-            <MoreButton onClick={() => setInterventionOpen(true)} />
-          ) : null}
+          {canCreateIntervention ? <MoreButton onClick={() => setInterventionOpen(true)} /> : null}
         </div>
       </div>
 

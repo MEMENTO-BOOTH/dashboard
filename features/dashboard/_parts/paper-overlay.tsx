@@ -5,7 +5,6 @@ import { DialogContent, DialogDescription, DialogRoot, DialogTitle } from "@/com
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { SegmentedBar } from "@/components/ui/segmented-bar";
 import type { PaperBorne } from "../data";
-import { TOTAL_SHEETS } from "../data";
 
 // Figma 16482:114427 structure + Figma 39616:58799 segmented bar for trailing.
 
@@ -52,10 +51,10 @@ export function PaperOverlay({
                     {borne.name}
                   </p>
                   <p className="truncate text-[14px] font-normal leading-5 text-muted-foreground">
-                    {borne.sheets} / {TOTAL_SHEETS} feuilles
+                    {borne.sheets} / {borne.max} feuilles
                   </p>
                 </div>
-                <SegmentedBar value={borne.sheets} max={TOTAL_SHEETS} />
+                <SegmentedBar value={borne.sheets} max={borne.max} />
               </div>
             ))}
           </div>

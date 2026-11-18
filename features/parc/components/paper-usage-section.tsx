@@ -168,9 +168,7 @@ function buildBars(
   return bars;
 }
 
-const MAX_FEUILLES = 400;
-
-function BarChart({ bars }: { bars: BarData[] }) {
+function BarChart({ bars, max }: { bars: BarData[]; max: number }) {
   if (bars.length === 0) {
     return (
       <div className="flex h-[280px] items-center justify-center text-[14px] text-muted-foreground">
@@ -202,8 +200,8 @@ function BarChart({ bars }: { bars: BarData[] }) {
             tickLine={false}
             axisLine={false}
             width={40}
-            domain={[-MAX_FEUILLES, MAX_FEUILLES]}
-            ticks={[-MAX_FEUILLES, -200, 0, 200, MAX_FEUILLES]}
+            domain={[-max, max]}
+            ticks={[-max, -max / 2, 0, max / 2, max]}
             tickFormatter={(v: number) => Math.abs(v).toString()}
           />
           <Tooltip
@@ -269,7 +267,7 @@ export function PaperUsageSection({
               <p className="text-[14px] font-normal leading-5 text-muted-foreground">
                 Feuilles restantes par{" "}
                 {period.groupBy === "day" ? "jour" : period.groupBy === "week" ? "semaine" : "mois"}
-                . Le rouleau plein contient {MAX_FEUILLES} feuilles.
+                . Le rouleau plein contient {max} feuilles.
               </p>
             </div>
             <div className="flex gap-6">
@@ -288,7 +286,7 @@ export function PaperUsageSection({
             </div>
           </div>
 
-          <BarChart bars={bars} />
+          <BarChart bars={bars} max={max} />
         </div>
 
         <div className="h-px bg-border lg:h-auto lg:w-px" />

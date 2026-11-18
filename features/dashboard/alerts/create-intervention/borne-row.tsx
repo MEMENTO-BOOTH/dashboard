@@ -4,8 +4,6 @@ import { AlertBadge } from "../alert-badge";
 import { alertLabelFor } from "../icons";
 import type { BorneIssue, BorneSummary, InterventionCandidate } from "../intervention-types";
 
-const TOTAL_SHEETS = 400;
-
 function badgeTypeFor(issue: BorneIssue): string {
   return issue.kind === "alerte" ? issue.type : "papier_bas";
 }
@@ -20,7 +18,7 @@ export function BorneRow({
   onToggle: () => void;
 }) {
   const labels = candidate.issues.map((i) =>
-    i.kind === "alerte" ? alertLabelFor(i.type) : `Papier ${i.sheets}/${TOTAL_SHEETS}`,
+    i.kind === "alerte" ? alertLabelFor(i.type) : `Papier ${i.sheets}/${i.max}`,
   );
   const firstIssue = candidate.issues[0];
   const badgeType = firstIssue ? badgeTypeFor(firstIssue) : null;

@@ -302,6 +302,7 @@ export type Database = {
         Row: {
           appareil_connecte: boolean | null;
           borne_id: string;
+          capacite_imprimante: number | null;
           cash_interface_running: boolean | null;
           disque_libre_go: number | null;
           dslrbooth_running: boolean | null;
@@ -320,6 +321,7 @@ export type Database = {
         Insert: {
           appareil_connecte?: boolean | null;
           borne_id: string;
+          capacite_imprimante?: number | null;
           cash_interface_running?: boolean | null;
           disque_libre_go?: number | null;
           dslrbooth_running?: boolean | null;
@@ -338,6 +340,7 @@ export type Database = {
         Update: {
           appareil_connecte?: boolean | null;
           borne_id?: string;
+          capacite_imprimante?: number | null;
           cash_interface_running?: boolean | null;
           disque_libre_go?: number | null;
           dslrbooth_running?: boolean | null;

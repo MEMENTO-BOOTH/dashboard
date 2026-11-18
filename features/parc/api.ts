@@ -1,24 +1,27 @@
 import "server-only";
+import { feuillesMaxOf } from "@/features/bornes";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { type Activity, buildActivity } from "./lib/activity";
 import { parisDayRangeIso } from "./lib/day-range";
 import type { RawAlerte, RawPrinterLog } from "./lib/printer";
 
-const FEUILLES_MAX_DEFAULT = 400;
-
 export async function getBorneActivity(borneId: string, date: string): Promise<Activity> {
   const supabase = createAdminClient();
   const { startIso, endIso } = parisDayRangeIso(date);
 
-  const txRes = await supabase
-    .from("transactions")
-    .select("paiement_at, montant, feuilles_avant, feuilles_apres")
-    .eq("borne_id", borneId)
-    .gte("paiement_at", startIso)
-    .lte("paiement_at", endIso)
-    .order("paiement_at", { ascending: true });
+  const [txRes, hbRes] = await Promise.all([
+    supabase
+      .from("transactions")
+      .select("paiement_at, montant, feuilles_avant, feuilles_apres")
+      .eq("borne_id", borneId)
+      .gte("paiement_at", startIso)
+      .lte("paiement_at", endIso)
+      .order("paiement_at", { ascending: true }),
+    supabase.from("heartbeats").select("capacite_imprimante").eq("borne_id", borneId).maybeSingle(),
+  ]);
 
   if (txRes.error) throw txRes.error;
+  if (hbRes.error) throw hbRes.error;
 
   return buildActivity(
     (txRes.data ?? []).map((t) => ({
@@ -27,7 +30,7 @@ export async function getBorneActivity(borneId: string, date: string): Promise<A
       feuilles_avant: t.feuilles_avant,
       feuilles_apres: t.feuilles_apres,
     })),
-    FEUILLES_MAX_DEFAULT,
+    feuillesMaxOf(hbRes.data?.capacite_imprimante),
     startIso,
     endIso,
   );

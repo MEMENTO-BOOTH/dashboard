@@ -1,7 +1,6 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
-
-const FEUILLES_MAX = 400;
+import { feuillesMaxOf } from "./lib/paper";
 
 export type BorneSummary = {
   id: string;
@@ -27,7 +26,7 @@ export async function getBorneSummary(id: string): Promise<BorneSummary | null> 
     supabase.from("bornes").select("id, nom_lieu, logo_url, statut").eq("id", id).maybeSingle(),
     supabase
       .from("heartbeats")
-      .select("feuilles_restantes, timestamp")
+      .select("feuilles_restantes, timestamp, capacite_imprimante")
       .eq("borne_id", id)
       .order("timestamp", { ascending: false })
       .limit(1)
@@ -77,7 +76,7 @@ export async function getBorneSummary(id: string): Promise<BorneSummary | null> 
     lastActivityAt,
     isOffline,
     feuillesRestantes: heartbeatRes.data?.feuilles_restantes ?? null,
-    feuillesMax: FEUILLES_MAX,
+    feuillesMax: feuillesMaxOf(heartbeatRes.data?.capacite_imprimante),
     caWeek,
     dailyCa7d,
   };
