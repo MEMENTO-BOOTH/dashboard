@@ -15,7 +15,7 @@ export function TableRow({ row, showCa = true }: { row: BorneTableRow; showCa?: 
   const percent =
     row.feuillesRestantes === null
       ? 0
-      : Math.round((row.feuillesRestantes / row.feuillesMax) * 100);
+      : Math.min(100, Math.max(0, Math.round((row.feuillesRestantes / row.feuillesMax) * 100)));
 
   return (
     <div
