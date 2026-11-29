@@ -51,7 +51,7 @@ export function TransactionsPage({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[2fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <TransactionReportCard
           months={stats.monthlyBars}
           trendWeek={stats.trendWeek}

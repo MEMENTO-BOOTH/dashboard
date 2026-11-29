@@ -19,12 +19,18 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { OrderCard } from "@/lib/stripe";
+import { cn } from "@/lib/utils/cn";
 import { buildCommandeColumns } from "./_parts/commandes-columns";
 import { CommandesPagination } from "./_parts/commandes-pagination";
 import type { CommandeListRow } from "./schemas";
 
 const PAGE_SIZE = 5;
 const FILLER_KEYS = ["filler-a", "filler-b", "filler-c", "filler-d", "filler-e"];
+const MOBILE_HIDDEN = new Set(["prochaine", "paiement"]);
+
+function mobileHidden(columnId: string): string | undefined {
+  return MOBILE_HIDDEN.has(columnId) ? "hidden md:table-cell" : undefined;
+}
 
 export function CommandesTable({
   rows,
@@ -59,7 +65,13 @@ export function CommandesTable({
             {table.getHeaderGroups().map((group) => (
               <TableRow key={group.id}>
                 {group.headers.map((header) => (
-                  <TableHead key={header.id} className="text-muted-foreground h-14 first:pl-4">
+                  <TableHead
+                    key={header.id}
+                    className={cn(
+                      "text-muted-foreground h-14 first:pl-4",
+                      mobileHidden(header.column.id),
+                    )}
+                  >
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
@@ -74,7 +86,10 @@ export function CommandesTable({
                 {pageRows.map((row) => (
                   <TableRow key={row.id}>
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id} className="h-14 first:pl-4">
+                      <TableCell
+                        key={cell.id}
+                        className={cn("h-14 first:pl-4", mobileHidden(cell.column.id))}
+                      >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     ))}

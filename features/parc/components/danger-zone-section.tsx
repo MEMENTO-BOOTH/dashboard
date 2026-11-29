@@ -22,7 +22,7 @@ export function DangerZoneSection({ borneId, borneNom }: { borneId: string; born
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-8 pt-12 pb-12">
+    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 pt-8 md:gap-8 md:pt-12 pb-12">
       <div className="flex flex-col gap-2">
         <h2 className="text-[24px] font-semibold leading-8 text-foreground">Supprimer la borne</h2>
         <p className="text-[14px] font-normal leading-5 text-muted-foreground">

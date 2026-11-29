@@ -7,8 +7,8 @@ import {
   DoorOpen,
   Download,
   FileWarning,
-  HardDrive,
   Hammer,
+  HardDrive,
   Lightbulb,
   Network,
   Printer,
@@ -198,7 +198,7 @@ function TimelineDate({ date, align }: { date: string; align: "left" | "right" }
 export function InterventionsSection({ interventions }: { interventions: Intervention[] }) {
   if (interventions.length === 0) {
     return (
-      <div className="mx-auto flex w-full max-w-[900px] flex-col gap-8 pt-12">
+      <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 pt-8 md:gap-8 md:pt-12">
         <h2 className="text-[24px] font-semibold leading-8 text-foreground">
           Interventions réalisées
         </h2>
@@ -211,7 +211,7 @@ export function InterventionsSection({ interventions }: { interventions: Interve
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-8 pt-12">
+    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 pt-8 md:gap-8 md:pt-12">
       <h2 className="text-[24px] font-semibold leading-8 text-foreground">
         Interventions réalisées
       </h2>

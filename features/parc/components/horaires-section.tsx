@@ -70,30 +70,30 @@ export function HorairesSection({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-8 pt-12">
+    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 pt-8 md:gap-8 md:pt-12">
       <h2 className="text-[24px] font-semibold leading-8 text-foreground">Horaires</h2>
 
       <div className="overflow-clip rounded-[10px] border border-border">
-        <div className="grid grid-cols-[100px_1fr_1fr_60px] sm:grid-cols-[140px_1fr_1fr_80px] items-center gap-4 border-b border-border bg-muted/50 px-6 py-3">
-          <span className="text-[12px] font-medium uppercase tracking-wider text-muted-foreground">
+        <div className="grid grid-cols-[64px_minmax(0,1fr)_minmax(0,1fr)_40px] items-center gap-2 border-b border-border bg-muted/50 px-3 py-3 sm:grid-cols-[140px_1fr_1fr_80px] sm:gap-4 sm:px-6">
+          <span className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:text-[12px]">
             Jour
           </span>
-          <span className="text-[12px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:text-[12px]">
             Ouverture
           </span>
-          <span className="text-[12px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:text-[12px]">
             Fermeture
           </span>
-          <span className="text-[12px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="truncate text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:text-[12px]">
             Fermé
           </span>
         </div>
         {horaires.map((h) => (
           <div
             key={h.jour}
-            className="grid grid-cols-[100px_1fr_1fr_60px] sm:grid-cols-[140px_1fr_1fr_80px] items-center gap-4 border-t border-border px-6 py-3 first:border-t-0"
+            className="grid grid-cols-[64px_minmax(0,1fr)_minmax(0,1fr)_40px] items-center gap-2 border-t border-border px-3 py-3 first:border-t-0 sm:grid-cols-[140px_1fr_1fr_80px] sm:gap-4 sm:px-6"
           >
-            <span className="text-[14px] font-medium leading-5 text-foreground">
+            <span className="truncate text-[13px] font-medium leading-5 text-foreground sm:text-[14px]">
               {JOURS[h.jour]}
             </span>
             <input
@@ -101,14 +101,14 @@ export function HorairesSection({
               value={h.ouverture.slice(0, 5)}
               disabled={h.ferme || !canEdit}
               onChange={(e) => update(h.jour, "ouverture", `${e.target.value}:00`)}
-              className="h-9 rounded-[8px] border border-input bg-background px-3 text-[14px] font-normal leading-5 text-foreground shadow-xs outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-9 w-full min-w-0 rounded-[8px] border border-input bg-background px-2 text-[13px] sm:px-3 sm:text-[14px] font-normal leading-5 text-foreground shadow-xs outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
             />
             <input
               type="time"
               value={h.fermeture.slice(0, 5)}
               disabled={h.ferme || !canEdit}
               onChange={(e) => update(h.jour, "fermeture", `${e.target.value}:00`)}
-              className="h-9 rounded-[8px] border border-input bg-background px-3 text-[14px] font-normal leading-5 text-foreground shadow-xs outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-9 w-full min-w-0 rounded-[8px] border border-input bg-background px-2 text-[13px] sm:px-3 sm:text-[14px] font-normal leading-5 text-foreground shadow-xs outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
             />
             <div className="flex items-center justify-center">
               <input
@@ -124,35 +124,35 @@ export function HorairesSection({
       </div>
 
       {canEdit ? (
-      <div className="flex justify-end gap-3">
-        {isDirty ? (
+        <div className="flex justify-end gap-3">
+          {isDirty ? (
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={isPending}
+              className="h-9 rounded-[8px] border border-border bg-background px-4 text-[14px] font-medium leading-5 text-foreground shadow-xs transition-colors hover:bg-accent"
+            >
+              Annuler
+            </button>
+          ) : null}
           <button
             type="button"
-            onClick={onCancel}
-            disabled={isPending}
-            className="h-9 rounded-[8px] border border-border bg-background px-4 text-[14px] font-medium leading-5 text-foreground shadow-xs transition-colors hover:bg-accent"
+            onClick={onSave}
+            disabled={!isDirty || isPending}
+            className={`flex h-9 items-center gap-2 rounded-[8px] px-4 text-[14px] font-medium leading-5 transition-colors ${
+              isDirty
+                ? "bg-foreground text-background hover:bg-foreground/90"
+                : "cursor-not-allowed bg-muted text-muted-foreground"
+            }`}
           >
-            Annuler
+            {isPending ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : saved ? (
+              <Check className="size-4" />
+            ) : null}
+            {saved ? "Enregistré" : "Enregistrer"}
           </button>
-        ) : null}
-        <button
-          type="button"
-          onClick={onSave}
-          disabled={!isDirty || isPending}
-          className={`flex h-9 items-center gap-2 rounded-[8px] px-4 text-[14px] font-medium leading-5 transition-colors ${
-            isDirty
-              ? "bg-foreground text-background hover:bg-foreground/90"
-              : "cursor-not-allowed bg-muted text-muted-foreground"
-          }`}
-        >
-          {isPending ? (
-            <Loader2 className="size-4 animate-spin" />
-          ) : saved ? (
-            <Check className="size-4" />
-          ) : null}
-          {saved ? "Enregistré" : "Enregistrer"}
-        </button>
-      </div>
+        </div>
       ) : null}
 
       <div className="h-px bg-border" />

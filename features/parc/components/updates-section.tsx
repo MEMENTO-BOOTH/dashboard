@@ -13,7 +13,7 @@ export function UpdatesSection({
   canEdit?: boolean;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-8 pt-12">
+    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 pt-8 md:gap-8 md:pt-12">
       <h2 className="text-[24px] font-semibold leading-8 text-foreground">Mises à jour</h2>
 
       <div className="flex flex-col divide-y divide-border overflow-clip rounded-[10px] border border-border">

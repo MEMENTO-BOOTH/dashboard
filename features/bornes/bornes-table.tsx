@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { Card } from "@/components/ui/card";
+import { MobileRow } from "./_parts/mobile-row";
 import { TableHeader } from "./_parts/table-header";
 import { TableRow } from "./_parts/table-row";
 import { useBorneFilters } from "./hooks/use-borne-filters";
@@ -44,7 +45,17 @@ export function BornesTable({ rows, showCa = true }: { rows: BorneTableRow[]; sh
     <Card className="w-full">
       <TableHeader />
 
-      <div className="overflow-x-auto">
+      <div className="md:hidden">
+        {filtered.length === 0 ? (
+          <div className="border-t border-border px-4 py-4 text-[14px] text-muted-foreground">
+            Aucune borne ne correspond.
+          </div>
+        ) : (
+          filtered.map((row) => <MobileRow key={row.id} row={row} showCa={showCa} />)
+        )}
+      </div>
+
+      <div className="hidden overflow-x-auto md:block">
         <div style={{ minWidth: minW }}>
           <div
             className="grid h-14 items-center gap-x-3 border-t border-border"

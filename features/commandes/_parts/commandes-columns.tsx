@@ -74,13 +74,15 @@ export function buildCommandeColumns(
       header: "Client",
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <Avatar className="size-9">
+          <Avatar className="hidden size-9 sm:flex">
             <AvatarImage src={avatarUrl(row.original.clientName)} alt={row.original.clientName} />
             <AvatarFallback className="text-xs">{initials(row.original.clientName)}</AvatarFallback>
           </Avatar>
           <div className="flex flex-col text-sm">
             <span className="text-card-foreground font-medium">{row.original.clientName}</span>
-            <span className="text-muted-foreground">{row.original.clientEmail}</span>
+            <span className="text-muted-foreground hidden sm:inline">
+              {row.original.clientEmail}
+            </span>
           </div>
         </div>
       ),

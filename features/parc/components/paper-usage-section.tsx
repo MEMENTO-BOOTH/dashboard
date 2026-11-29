@@ -254,7 +254,7 @@ export function PaperUsageSection({
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-8 pt-12">
+    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 pt-8 md:gap-8 md:pt-12">
       <h2 className="text-[24px] font-semibold leading-8 text-foreground">Utilisation papier</h2>
 
       <div className="flex flex-col overflow-clip rounded-[14px] border border-border bg-card py-6 shadow-sm lg:flex-row">

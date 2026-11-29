@@ -54,7 +54,9 @@ export default async function DashboardHome() {
         ) : (
           <div className="hidden lg:block" />
         )}
-        <CommandesATraiter rows={commandes} total={commandes.length} bornes={kapsules} />
+        <div className="hidden md:contents">
+          <CommandesATraiter rows={commandes} total={commandes.length} bornes={kapsules} />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_355px]">
@@ -70,7 +72,9 @@ export default async function DashboardHome() {
           assignees={assignees}
           canCreateIntervention={canCreateIntervention}
         />
-        <ActiviteRecente events={activite} />
+        <div className="hidden md:contents">
+          <ActiviteRecente events={activite} />
+        </div>
       </div>
 
       <Suspense fallback={null}>

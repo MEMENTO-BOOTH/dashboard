@@ -94,7 +94,7 @@ export function IncidentsBoard(data: BoardData) {
         assignees={data.assignees}
       />
       <DndContext id={dndId} sensors={sensors} onDragEnd={handleDragEnd}>
-        <div className="flex min-h-0 flex-1 gap-4 overflow-x-auto pb-2">
+        <div className="flex min-h-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:snap-none md:gap-4">
           {data.columns
             .slice()
             .sort((a, b) => a.position - b.position)

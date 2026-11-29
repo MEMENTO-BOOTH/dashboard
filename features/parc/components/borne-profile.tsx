@@ -79,7 +79,7 @@ export function BorneProfile({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-8 pt-12">
+    <div className="mx-auto flex w-full max-w-[900px] flex-col gap-6 pt-8 md:gap-8 md:pt-12">
       <h2 className="text-[24px] font-semibold leading-8 text-foreground">Profil</h2>
 
       <FormRow label="Photo" description="Logo ou photo du bar.">
@@ -153,35 +153,35 @@ export function BorneProfile({
       </FormRow>
 
       {canEdit ? (
-      <div className="flex justify-end gap-3">
-        {isDirty ? (
+        <div className="flex justify-end gap-3">
+          {isDirty ? (
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={isPending}
+              className="h-9 rounded-[8px] border border-border bg-background px-4 text-[14px] font-medium leading-5 text-foreground shadow-xs transition-colors hover:bg-accent"
+            >
+              Annuler
+            </button>
+          ) : null}
           <button
             type="button"
-            onClick={onCancel}
-            disabled={isPending}
-            className="h-9 rounded-[8px] border border-border bg-background px-4 text-[14px] font-medium leading-5 text-foreground shadow-xs transition-colors hover:bg-accent"
+            onClick={onSave}
+            disabled={!isDirty || isPending}
+            className={`flex h-9 items-center gap-2 rounded-[8px] px-4 text-[14px] font-medium leading-5 transition-colors ${
+              isDirty
+                ? "bg-foreground text-background hover:bg-foreground/90"
+                : "cursor-not-allowed bg-muted text-muted-foreground"
+            }`}
           >
-            Annuler
+            {isPending ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : saved ? (
+              <Check className="size-4" />
+            ) : null}
+            {saved ? "Enregistré" : "Enregistrer"}
           </button>
-        ) : null}
-        <button
-          type="button"
-          onClick={onSave}
-          disabled={!isDirty || isPending}
-          className={`flex h-9 items-center gap-2 rounded-[8px] px-4 text-[14px] font-medium leading-5 transition-colors ${
-            isDirty
-              ? "bg-foreground text-background hover:bg-foreground/90"
-              : "cursor-not-allowed bg-muted text-muted-foreground"
-          }`}
-        >
-          {isPending ? (
-            <Loader2 className="size-4 animate-spin" />
-          ) : saved ? (
-            <Check className="size-4" />
-          ) : null}
-          {saved ? "Enregistré" : "Enregistrer"}
-        </button>
-      </div>
+        </div>
       ) : null}
 
       <div className="h-px bg-border" />

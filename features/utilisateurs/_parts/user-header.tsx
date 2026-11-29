@@ -11,14 +11,16 @@ function formatDateLong(iso: string): string {
 
 export function UserHeader({ user }: { user: UserDetail }) {
   return (
-    <div className="flex items-center gap-8 pt-4">
+    <div className="flex items-center gap-4 pt-4 md:gap-8">
       <InitialsAvatar
         name={user.nom}
         logoUrl={user.logoUrl}
-        className="size-48 rounded-[14px] text-[36px]"
+        className="size-20 shrink-0 rounded-[14px] text-[24px] md:size-48 md:text-[36px]"
       />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-[30px] font-semibold leading-9 text-foreground">{user.nom}</h1>
+      <div className="flex min-w-0 flex-col gap-1 md:gap-3">
+        <h1 className="truncate text-[24px] font-semibold leading-8 text-foreground md:text-[30px] md:leading-9">
+          {user.nom}
+        </h1>
         <p className="text-[14px] font-normal leading-5 text-muted-foreground">
           Créé le {formatDateLong(user.created_at)}
         </p>

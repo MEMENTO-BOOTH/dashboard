@@ -90,14 +90,11 @@ export function TotalSalesCard({
   peakHour: number | null;
 }) {
   const maxBar = Math.max(...hourlyBars, 1);
-  const peakIdx = hourlyBars.reduce(
-    (acc, v, i) => (v > (hourlyBars[acc] ?? -1) ? i : acc),
-    0,
-  );
+  const peakIdx = hourlyBars.reduce((acc, v, i) => (v > (hourlyBars[acc] ?? -1) ? i : acc), 0);
   const peakLabel = peakHour !== null ? `${String(peakHour).padStart(2, "0")} h` : null;
 
   return (
-    <div className="flex w-full max-w-[340px] flex-col items-start gap-4 overflow-clip rounded-[14px] border border-border bg-card py-6 shadow-sm">
+    <div className="flex w-full flex-col items-start gap-4 xl:max-w-[340px] overflow-clip rounded-[14px] border border-border bg-card py-6 shadow-sm">
       <div className="flex w-full flex-col items-start justify-center gap-2 px-6">
         <div className="flex w-full items-center gap-2">
           <div className="flex items-center rounded-[8px] bg-muted p-2">

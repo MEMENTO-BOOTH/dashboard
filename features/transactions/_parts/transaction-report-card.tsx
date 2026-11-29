@@ -12,8 +12,8 @@ function TotalTransactionSection({ months }: { months: MonthRow[] }) {
     months.length >= 8 ? "8 derniers mois complets" : `${months.length} mois disponibles`;
 
   return (
-    <div className="flex min-w-[280px] flex-1 flex-col items-start justify-between self-stretch">
-      <div className="flex w-full items-start px-6">
+    <div className="flex min-w-0 flex-1 flex-col items-start justify-between gap-4 self-stretch xl:min-w-[280px]">
+      <div className="flex w-full items-start px-4 md:px-6">
         <div className="flex flex-col gap-1 whitespace-nowrap">
           <p className="text-[18px] font-semibold leading-7 text-card-foreground">
             Chiffre d'affaires mensuel
@@ -22,7 +22,7 @@ function TotalTransactionSection({ months }: { months: MonthRow[] }) {
         </div>
       </div>
 
-      <div className="flex w-full flex-1 items-end gap-[14px] px-6">
+      <div className="flex w-full flex-1 items-end gap-1.5 px-4 md:gap-[14px] md:px-6">
         {months.map((m, i) => {
           const height = Math.max(20, (m.ca / max) * 240);
           const isMax = i === maxIdx;
@@ -31,14 +31,14 @@ function TotalTransactionSection({ months }: { months: MonthRow[] }) {
               key={`${m.month}-${i}`}
               className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
             >
-              <p className="w-full text-center text-[16px] font-semibold leading-6 text-card-foreground">
+              <p className="w-full text-center text-[11px] font-semibold leading-4 text-card-foreground sm:text-[16px] sm:leading-6">
                 {formatEURCompact(m.ca)}
               </p>
               <div
                 className={`w-full rounded-[10px] ${isMax ? "bg-primary" : "bg-primary/20"}`}
                 style={{ height }}
               />
-              <p className="w-full text-center text-[14px] font-normal leading-5 text-card-foreground">
+              <p className="w-full text-center text-[12px] font-normal leading-5 text-card-foreground sm:text-[14px]">
                 {m.month}
               </p>
             </div>
@@ -100,7 +100,7 @@ function ReportSection({
   monthPrevLabel: string;
 }) {
   return (
-    <div className="flex h-[384px] w-[340px] max-w-[340px] min-w-[320px] shrink-0 flex-col gap-8 px-6">
+    <div className="flex w-full shrink-0 flex-col gap-6 px-4 md:px-6 xl:h-[384px] xl:w-[340px] xl:min-w-[320px] xl:max-w-[340px] xl:gap-8">
       <div className="flex w-full items-start">
         <div className="flex flex-col gap-1 whitespace-nowrap">
           <p className="text-[18px] font-semibold leading-7 text-card-foreground">Évolution</p>
@@ -117,7 +117,7 @@ function ReportSection({
           prevLabel={weekPrevLabel}
           value={formatTrend(trendWeek)}
         />
-        <div className="h-[176px] w-px bg-border" />
+        <div className="h-[120px] w-px bg-border xl:h-[176px]" />
         <ReportPill
           icon={trendIcon(trendMonth)}
           refLabel={monthRefLabel}
@@ -149,9 +149,9 @@ export function TransactionReportCard({
   monthPrevLabel: string;
 }) {
   return (
-    <div className="flex items-start gap-4 overflow-clip rounded-[14px] border border-border bg-card py-6 shadow-sm">
+    <div className="flex flex-col items-stretch gap-6 overflow-clip rounded-[14px] border border-border bg-card py-6 shadow-sm xl:flex-row xl:items-start xl:gap-4">
       <TotalTransactionSection months={months} />
-      <div className="h-[336px] w-px self-center bg-border" />
+      <div className="mx-4 h-px bg-border md:mx-6 xl:mx-0 xl:h-[336px] xl:w-px xl:self-center" />
       <ReportSection
         lastMonthCa={lastMonthCa}
         trendWeek={trendWeek}

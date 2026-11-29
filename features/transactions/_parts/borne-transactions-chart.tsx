@@ -30,7 +30,7 @@ function TotalTransactionSection({
         : `${rows.length} semaines disponibles`;
 
   return (
-    <div className="flex min-w-[280px] flex-1 flex-col items-start justify-between self-stretch">
+    <div className="flex min-w-0 flex-1 flex-col items-start justify-between gap-4 self-stretch lg:min-w-[280px]">
       <div className="flex w-full items-start justify-between px-6">
         <div className="flex flex-col gap-1 whitespace-nowrap">
           <p className="text-[18px] font-semibold leading-7 text-card-foreground">
@@ -66,7 +66,7 @@ function TotalTransactionSection({
         </div>
       </div>
 
-      <div className="flex w-full flex-1 items-end gap-[14px] px-6">
+      <div className="flex w-full flex-1 items-end gap-1.5 px-4 md:gap-[14px] md:px-6">
         {rows.map((m, i) => {
           const height = Math.max(20, (m.ca / max) * 240);
           const isMax = i === maxIdx;
@@ -75,14 +75,14 @@ function TotalTransactionSection({
               key={`${period}-${m.label}-${i}`}
               className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
             >
-              <p className="w-full text-center text-[16px] font-semibold leading-6 text-card-foreground">
+              <p className="w-full text-center text-[11px] font-semibold leading-4 text-card-foreground sm:text-[16px] sm:leading-6">
                 {formatEURCompact(m.ca)}
               </p>
               <div
                 className={`w-full rounded-[10px] ${isMax ? "bg-primary" : "bg-primary/20"}`}
                 style={{ height }}
               />
-              <p className="w-full text-center text-[14px] font-normal leading-5 text-card-foreground">
+              <p className="w-full text-center text-[12px] font-normal leading-5 text-card-foreground sm:text-[14px]">
                 {m.label}
               </p>
             </div>
@@ -142,7 +142,7 @@ function ReportSection({
       : `Semaine dernière : ${formatEURCompact(lastWeekCa)}`;
 
   return (
-    <div className="flex h-[384px] w-[340px] max-w-[340px] min-w-[320px] shrink-0 flex-col gap-8 px-6">
+    <div className="flex w-full shrink-0 flex-col gap-6 px-4 md:px-6 lg:h-[384px] lg:w-[340px] lg:min-w-[320px] lg:max-w-[340px] lg:gap-8">
       <div className="flex w-full items-start">
         <div className="flex flex-col gap-1 whitespace-nowrap">
           <p className="text-[18px] font-semibold leading-7 text-card-foreground">Synthèse</p>
@@ -156,7 +156,7 @@ function ReportSection({
           label="Semaine dernière"
           value={formatTrend(trendWeek)}
         />
-        <div className="h-[176px] w-px shrink-0 bg-border" />
+        <div className="h-[120px] w-px shrink-0 bg-border lg:h-[176px]" />
         <ReportPill
           icon={trendIcon(trendMonth)}
           label="Mois dernier"
@@ -186,9 +186,9 @@ export function BorneTransactionsChart({
   const rows = period === "month" ? months : weeks;
 
   return (
-    <div className="flex items-start gap-4 overflow-clip rounded-[14px] border border-border bg-card py-6 shadow-sm">
+    <div className="flex flex-col items-stretch gap-6 overflow-clip rounded-[14px] border border-border bg-card py-6 shadow-sm lg:flex-row lg:items-start lg:gap-4">
       <TotalTransactionSection rows={rows} period={period} onPeriod={setPeriod} />
-      <div className="h-[336px] w-px self-center bg-border" />
+      <div className="mx-4 h-px bg-border md:mx-6 lg:mx-0 lg:h-[336px] lg:w-px lg:self-center" />
       <ReportSection
         period={period}
         lastWeekCa={lastWeekCa}

@@ -68,7 +68,7 @@ export function IncidentColumn({
   const roleTag = ROLE_TAGS[column.role](column);
 
   return (
-    <div className="flex h-full min-h-0 w-[300px] shrink-0 flex-col gap-3">
+    <div className="flex h-full min-h-0 w-[85vw] max-w-[300px] shrink-0 snap-start flex-col gap-3 md:w-[300px]">
       <div className="flex items-center gap-2 px-1">
         <h3 className="truncate text-[16px] font-semibold leading-6 text-foreground">
           {column.name}

@@ -27,7 +27,11 @@ function paperEmoji(sheets: number): string {
 }
 
 function CardTitle({ title }: { title: string }) {
-  return <p className="text-[18px] font-semibold leading-[28px] text-card-foreground">{title}</p>;
+  return (
+    <p className="whitespace-nowrap text-[18px] font-semibold leading-[28px] text-card-foreground">
+      {title}
+    </p>
+  );
 }
 
 function MoreButton({ onClick }: { onClick?: () => void }) {
@@ -46,7 +50,7 @@ function MoreButton({ onClick }: { onClick?: () => void }) {
 
 function BugRow({ bug }: { bug: Bug }) {
   return (
-    <div className="flex h-[72px] items-center gap-4 px-6">
+    <div className="flex h-[72px] items-center gap-3 px-4 md:gap-4 md:px-6">
       <AlertBadge type={bug.title} size={38} />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="truncate text-[16px] font-medium leading-6 text-card-foreground">
@@ -69,7 +73,7 @@ function PaperRow({ borne }: { borne: PaperBorne }) {
   const type = percent <= 10 ? "fin_papier" : "papier_bas";
 
   return (
-    <div className="flex h-[72px] items-center gap-4 px-6">
+    <div className="flex h-[72px] items-center gap-3 px-4 md:gap-4 md:px-6">
       <AlertBadge type={type} size={38} />
       <div className="min-w-0 flex-1">
         <CriticalProgress
@@ -131,7 +135,7 @@ export function BugsUrgent({
 
   return (
     <Card className="h-full gap-6 py-6">
-      <div className="flex items-center justify-between gap-2 px-6">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 px-4 md:px-6">
         <div className="flex items-center gap-3">
           <CardTitle title="Bugs urgent" />
           {extraBugs > 0 ? (

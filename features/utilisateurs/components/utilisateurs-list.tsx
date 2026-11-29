@@ -8,13 +8,7 @@ import { EquipeCard } from "../_parts/equipe-card";
 import type { RoleOption } from "../_parts/role-select";
 import type { Member } from "../schemas";
 
-export function UtilisateursList({
-  members,
-  roles,
-}: {
-  members: Member[];
-  roles: RoleOption[];
-}) {
+export function UtilisateursList({ members, roles }: { members: Member[]; roles: RoleOption[] }) {
   const [search, setSearch] = useState("");
   const [layout, setLayout] = useState<LayoutMode>("grid");
 
@@ -35,8 +29,8 @@ export function UtilisateursList({
         </p>
       </div>
 
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex h-11 w-[420px] items-center gap-2 rounded-[8px] border border-input bg-background px-3 py-2.5 shadow-xs">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="flex h-11 w-full sm:w-[420px] items-center gap-2 rounded-[8px] border border-input bg-background px-3 py-2.5 shadow-xs">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <input
             type="text"
@@ -48,7 +42,7 @@ export function UtilisateursList({
           />
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-3 sm:justify-start">
           <LayoutToggle mode={layout} onChange={setLayout} />
           <Link
             href="/utilisateurs/roles"
