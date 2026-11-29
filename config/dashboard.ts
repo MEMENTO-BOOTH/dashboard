@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
   ChartNoAxesCombined,
-  Coins,
   LayoutDashboard,
   Mailbox,
   MapPinned,
@@ -28,7 +27,6 @@ export const dashboardNav: NavItem[] = [
     icon: Siren,
     requiredPermission: "incidents.view",
   },
-  { title: "Jetons", href: "/jetons", icon: Coins, requiredPermission: "jetons.view" },
   {
     title: "Finance",
     href: "/transactions",

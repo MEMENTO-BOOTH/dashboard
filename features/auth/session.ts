@@ -15,7 +15,6 @@ const ALL_PERMISSIONS_GRANTED: Permissions = {
   "interventions.create": true,
   "interventions.delete": true,
   "interventions.complete": true,
-  "jetons.view": true,
   "commandes.assign": true,
   "commandes.expedite": true,
   "incidents.view": true,

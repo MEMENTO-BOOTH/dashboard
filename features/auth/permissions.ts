@@ -7,7 +7,6 @@ export type Permission =
   | "interventions.create"
   | "interventions.delete"
   | "interventions.complete"
-  | "jetons.view"
   | "commandes.assign"
   | "commandes.expedite"
   | "incidents.view"

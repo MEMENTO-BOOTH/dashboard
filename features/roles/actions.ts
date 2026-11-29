@@ -15,7 +15,6 @@ const ALL_PERMISSIONS: Permission[] = [
   "interventions.create",
   "interventions.delete",
   "interventions.complete",
-  "jetons.view",
 ];
 
 const CreateRoleInput = z.object({
@@ -38,8 +37,7 @@ const PROTECTED_ROLE_SLUGS = new Set(["admin"]);
 export async function deleteRole(id: string): Promise<{ ok: boolean; error?: string }> {
   const session = await getSessionUser();
   if (!session) return { ok: false, error: "Non authentifié" };
-  if (!can(session.permissions, "roles.manage"))
-    return { ok: false, error: "Permission refusée" };
+  if (!can(session.permissions, "roles.manage")) return { ok: false, error: "Permission refusée" };
 
   const supabase = createAdminClient();
 
@@ -72,8 +70,7 @@ export async function createRole(
 ): Promise<{ ok: boolean; error?: string }> {
   const session = await getSessionUser();
   if (!session) return { ok: false, error: "Non authentifié" };
-  if (!can(session.permissions, "roles.manage"))
-    return { ok: false, error: "Permission refusée" };
+  if (!can(session.permissions, "roles.manage")) return { ok: false, error: "Permission refusée" };
 
   const parsed = CreateRoleInput.safeParse(input);
   if (!parsed.success) return { ok: false, error: "Données invalides" };

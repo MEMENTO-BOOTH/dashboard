@@ -4,7 +4,6 @@ import {
   Building2,
   ChartNoAxesCombined,
   ClipboardList,
-  Coins,
   KeyRound,
   LayoutDashboard,
   LogOut,
@@ -84,12 +83,6 @@ export function CommandPalette({
                 <MapPinned className="size-4 shrink-0" aria-hidden />
                 <span>Mon parc</span>
               </CommandItem>
-              {can(permissions, "jetons.view") ? (
-                <CommandItem onSelect={() => go("/jetons")}>
-                  <Coins className="size-4 shrink-0" aria-hidden />
-                  <span>Jetons</span>
-                </CommandItem>
-              ) : null}
               {can(permissions, "finance.view") ? (
                 <CommandItem onSelect={() => go("/transactions")}>
                   <ChartNoAxesCombined className="size-4 shrink-0" aria-hidden />

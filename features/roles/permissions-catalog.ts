@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Coins, Hammer, Siren, UsersRound, Warehouse } from "lucide-react";
+import { Hammer, Siren, UsersRound, Warehouse } from "lucide-react";
 import type { Permission } from "@/features/auth/permissions";
 
 export type PermissionEntry = {
@@ -73,17 +73,6 @@ export const PERMISSIONS_CATALOG: PermissionGroup[] = [
         key: "incidents.settings",
         label: "Paramètres de la page Incidents",
         description: "Colonnes, règles automatiques et réglages de surveillance",
-      },
-    ],
-  },
-  {
-    title: "Jetons",
-    icon: Coins,
-    permissions: [
-      {
-        key: "jetons.view",
-        label: "Voir mes jetons",
-        description: "Accéder à la liste de ses interventions assignées",
       },
     ],
   },
