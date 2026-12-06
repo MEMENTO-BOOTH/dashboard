@@ -21,7 +21,7 @@ export function PaperOverlay({
 }) {
   return (
     <DialogRoot open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="top-1/2 w-full max-w-[800px] -translate-y-1/2 gap-0 overflow-clip rounded-[14px] border border-border bg-card p-0 shadow-sm">
+      <DialogContent className="top-1/2 max-md:top-1/2 w-full max-w-[800px] -translate-y-1/2 gap-0 overflow-clip rounded-[14px] border border-border bg-card p-0 shadow-sm">
         <DialogDescription className="sr-only">
           Niveaux de papier restant par borne
         </DialogDescription>

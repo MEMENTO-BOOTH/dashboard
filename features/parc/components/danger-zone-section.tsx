@@ -56,7 +56,7 @@ export function DangerZoneSection({ borneId, borneNom }: { borneId: string; born
       </div>
 
       <DialogRoot open={open} onOpenChange={setOpen}>
-        <DialogContent className="top-1/2 w-full max-w-[500px] -translate-y-1/2 gap-4 rounded-[10px] border-none bg-background p-6 shadow-lg">
+        <DialogContent className="top-1/2 max-md:top-1/2 w-full max-w-[500px] -translate-y-1/2 gap-4 rounded-[10px] border-none bg-background p-6 shadow-lg">
           <div className="flex flex-col gap-2">
             <DialogTitle className="text-[18px] font-semibold leading-[28px] text-foreground">
               Êtes-vous absolument sûr ?
