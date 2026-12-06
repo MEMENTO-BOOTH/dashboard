@@ -4,7 +4,8 @@ import {
   DndContext,
   type DragEndEvent,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
@@ -30,7 +31,8 @@ export function IncidentsBoard(data: BoardData) {
   const board = useIncidentsBoard(data);
   const dndId = useId();
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }),
     useSensor(KeyboardSensor),
   );
   const { filters, setFilters } = useIncidentFilters();
@@ -74,7 +76,7 @@ export function IncidentsBoard(data: BoardData) {
   const selected = board.selectedId ? board.incidents.find((i) => i.id === board.selectedId) : null;
 
   return (
-    <div className="flex h-full flex-col gap-4">
+    <div className="flex flex-col gap-4 md:h-full">
       <BoardHeader
         incidents={board.incidents}
         columns={data.columns}
@@ -94,7 +96,7 @@ export function IncidentsBoard(data: BoardData) {
         assignees={data.assignees}
       />
       <DndContext id={dndId} sensors={sensors} onDragEnd={handleDragEnd}>
-        <div className="flex min-h-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:snap-none md:gap-4">
+        <div className="flex h-[75dvh] shrink-0 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:h-auto md:min-h-0 md:flex-1 md:shrink md:snap-none md:gap-4">
           {data.columns
             .slice()
             .sort((a, b) => a.position - b.position)
